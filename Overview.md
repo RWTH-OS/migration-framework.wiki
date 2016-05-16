@@ -1,7 +1,7 @@
 This page describes the rough structure of the migration-framework.
 
 ### Task_handler
-The Task_handler is the core of the migration-framework.
+The `Task_handler` is the core of the migration-framework.
 On startup, this class is created and its member function `loop()` is called.
 It handles the procedure of getting messages, converting those to `Task_container` objects, and executing those.
 
@@ -32,3 +32,15 @@ These and a lot more functionalities are implemented by the `MQTT_communicator`.
 The `MQTT_communicator` uses the MQTT protocol or more precisely the mosquitto library for communication.
 Further information about the `MQTT_communicator` can be found [[here|MQTT_communicator]].
 
+### Tasks and Task_container
+
+A message received by the migration-framework is converted to a `Task_container` containing `Task` objects.
+Currently, there are four `Task` derivates:
+- `Start` - Starts a domain
+- `Stop` - Stops a domain
+- `Migrate` - Migrates a domain
+- `Quit` - Quits the migration-framework
+
+Though, a `Task_container` may hold multiple `Task` objects, this is only supported for `Start` and `Stop`.
+Thus, one can send a `Task_container` containing, e.g., ten  `Start` tasks to start ten domains, but must send ten `Task_container` each containing one `Migrate` task in order to migrate ten domains.
+This is due to the specification of tasks that can be found [here](https://github.com/timohl/communication-spec/blob/master/communication.md).
