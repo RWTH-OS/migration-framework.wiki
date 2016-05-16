@@ -1,1 +1,1 @@
-Reserved for MQTT_communicator.
+Reserved for `MQTT_communicator`.
