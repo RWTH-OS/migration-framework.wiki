@@ -1,0 +1,4 @@
+Welcome to the migration-framework wiki!
+
+This wiki attempts to provide an introduction to the structure and usage of the migration-framework.
+
