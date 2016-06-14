@@ -28,10 +28,15 @@ A value of 60 seems reasonable.
 ### hypervisor
 The hyervisor can be of type `libvirt` or `dummy`.
 If the type is `libvirt` an array of `nodes` may be passed optionally to define a set of nodes which should be checked for already running domains with the same name before starting a new domain.
+Also the `driver` to be used and the transport protocol to be used for migration may be stated.
+Both are used to generate libvirt connection URIs which are described [here](https://libvirt.org/uri.html).
+However, driver and transport may also be stated in tasks, which has precedence over configuration.
 
     hypervisor:
       type: libvirt
       nodes: [pandora1, pandora2]
+      driver: qemu
+      transport: tcp
 
 If the type is `dummy` one has to define the `never-throw` argument.
 This takes a boolean to specify if the dummy hypervisor should always succeed (true) or always throw an exception (false).
