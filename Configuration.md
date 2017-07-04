@@ -1,6 +1,6 @@
 # Configuration
 
-This page explains the configuration file ¸migfra.conf¸.
+This page explains the configuration file `migfra.conf`.
 First each part is described and at last a full example is given.
 
 
